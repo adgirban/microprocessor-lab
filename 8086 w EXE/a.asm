@@ -1,0 +1,79 @@
+.MODEL SMALL
+.STACK 64
+.DATA
+STR DB 20, ?, 20 DUP('$')
+NL DB 0DH, 0AH, '$'
+MSG1 DB "String = $"
+MSG2 DB "Vowels = $"
+.CODE
+MOV AX, @DATA
+MOV DS, AX
+
+MOV AH, 0AH
+LEA DX, STR
+INT 21H
+
+MOV AH, 00H
+MOV AL, 3
+INT 10H
+
+MOV AH, 06H
+MOV AL, 0
+INT 10H
+
+MOV AH, 09H
+LEA DX, MSG1
+INT 21H
+LEA DX, STR+2
+INT 21H
+LEA DX, NL
+INT 21H
+
+LEA SI, STR
+XOR BX, BX
+
+TOP: MOV AL, [SI+2]
+CMP AL, 0DH
+JE disp
+CMP AL, 'A'
+JE cou
+CMP AL, 'a'
+JE cou
+CMP AL, 'E'
+JE cou
+CMP AL, 'e'
+JE cou
+CMP AL, 'I'
+JE cou
+CMP AL, 'i'
+JE cou
+CMP AL, 'O'
+JE cou
+CMP AL, 'o'
+JE cou
+CMP AL, 'U'
+JE cou
+CMP AL, 'u'
+JE cou
+INC SI
+JMP TOP
+
+cou: INC BL
+INC SI
+JMP TOP
+
+disp: MOV AH, 09H
+LEA DX, MSG2
+INT 21H
+
+MOV AH, 02H
+MOV DL, BL
+ADD DL, 30H
+INT 21H
+
+MOV AH, 4CH
+INT 21H
+
+END
+
+
